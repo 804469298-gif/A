@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>圭塘河月度传播计划 2026.7—2027.7</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, sans-serif;
+            background: #0a0a1a;
+            color: #fff;
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* 竖屏容器 - 每页一屏 */
+        .page {
+            width: 100%;
+            min-height: 100vh;
+            padding: 48px 28px 60px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* 封面 */
+        .page-cover {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at 30% 30%, rgba(102, 126, 234, 0.12) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 70%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a1a 0%, #141428 50%, #0d1b2a 100%);
+        }
+
+        .cover-badge {
+            display: inline-block;
+            padding: 6px 20px;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 100px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: rgba(255,255,255,0.5);
+            margin-bottom: 32px;
+            backdrop-filter: blur(10px);
+            background: rgba(255,255,255,0.03);
+        }
+
+        .cover-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 52px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            letter-spacing: 6px;
+        }
+
+        .cover-subtitle {
+            font-size: 22px;
+            color: rgba(255,255,255,0.6);
+            font-weight: 300;
+            letter-spacing: 8px;
+            margin-bottom: 40px;
+        }
+
+        .cover-line {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #667eea, #764ba2, transparent);
+            margin: 0 auto 24px;
+        }
+
+        .cover-year {
+            font-size: 15px;
+            color: rgba(255,255,255,0.35);
+            letter-spacing: 4px;
+        }
+
+        /* 通用页头 */
+        .page-header {
+            margin-bottom: 28px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-tag {
+            display: inline-block;
+            padding: 5px 14px;
+            border-radius: 100px;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            margin-bottom: 12px;
+        }
+
+        .page-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.4;
+        }
+
+        .page-title span {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .page-desc {
+            font-size: 14px;
+            color: rgba(255,255,255,0.45);
+            margin-top: 8px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* 四季节奏 - 竖版卡片 */
+        .season-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            flex: 1;
+        }
+
+        .season-item {
+            border-radius: 16px;
+            padding: 24px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .season-item.q3 { background: linear-gradient(135deg, rgba(255,183,77,0.12) 0%, rgba(255,138,101,0.06) 100%); border: 1px solid rgba(255,183,77,0.15); }
+        .season-item.q4 { background: linear-gradient(135deg, rgba(129,199,132,0.12) 0%, rgba(255,183,77,0.06) 100%); border: 1px solid rgba(129,199,132,0.15); }
+        .season-item.q1 { background: linear-gradient(135deg, rgba(240,98,146,0.12) 0%, rgba(186,104,200,0.06) 100%); border: 1px solid rgba(240,98,146,0.15); }
+        .season-item.q2 { background: linear-gradient(135deg, rgba(79,195,247,0.12) 0%, rgba(129,199,132,0.06) 100%); border: 1px solid rgba(79,195,247,0.15); }
+
+        .season-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .season-quarter {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .q3 .season-quarter { color: #ffb74d; background: rgba(255,183,77,0.15); }
+        .q4 .season-quarter { color: #81c784; background: rgba(129,199,132,0.15); }
+        .q1 .season-quarter { color: #f06292; background: rgba(240,98,146,0.15); }
+        .q2 .season-quarter { color: #4fc3f7; background: rgba(79,195,247,0.15); }
+
+        .season-period {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+        }
+
+        .season-name {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #fff;
+        }
+
+        .season-themes {
+            font-size: 14px;
+            color: rgba(255,255,255,0.55);
+            line-height: 1.8;
+        }
+
+        /* 指标列表 */
+        .metrics-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .metric-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .metric-label {
+            font-size: 14px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .metric-value {
+            font-size: 18px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .metric-track {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            padding: 16px 20px;
+            background: rgba(255,255,255,0.02);
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 8px;
+        }
+
+        /* 传播路径 - 竖版流程 */
+        .path-vertical {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            flex: 1;
+            padding: 8px 0;
+        }
+
+        .path-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            position: relative;
+        }
+
+        .path-step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 19px;
+            top: 44px;
+            width: 2px;
+            height: calc(100% - 28px);
+            background: linear-gradient(180deg, rgba(102,126,234,0.4), rgba(118,75,162,0.1));
+        }
+
+        .path-num {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .path-content {
+            flex: 1;
+            padding: 2px 0 28px;
+        }
+
+        .path-content h4 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: #fff;
+        }
+
+        .path-content p {
+            font-size: 13px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.6;
+        }
+
+        .path-tag {
+            display: inline-block;
+            font-size: 11px;
+            color: rgba(255,255,255,0.35);
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+
+        /* 月度详情 - 竖版 */
+        .month-detail {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .month-info {
+            padding: 20px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 16px;
+            border-left: 3px solid #667eea;
+        }
+
+        .month-date {
+            font-size: 12px;
+            color: rgba(255,255,255,0.35);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .month-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 6px;
+        }
+
+        .month-subtitle {
+            font-size: 16px;
+            color: rgba(255,255,255,0.55);
+            font-weight: 300;
+            margin-bottom: 12px;
+        }
+
+        .month-bg {
+            font-size: 13px;
+            color: rgba(255,255,255,0.5);
+            line-height: 1.8;
+        }
+
+        .month-bg strong {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .channels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .channel-card {
+            padding: 18px 14px;
+            border-radius: 14px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .channel-card h5 {
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .channel-card p {
+            font-size: 12px;
+            color: rgba(255,255,255,0.45);
+            line-height: 1.7;
+        }
+
+        .dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .dot-wechat { background: #07c160; }
+        .dot-video { background: #ff6b6b; }
+        .dot-social { background: #ffd93d; }
+        .dot-offline { background: #6bcb77; }
+
+        /* 结束页 */
+        .page-end {
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: 
+                radial-gradient(ellipse at 50% 50%, rgba(102, 126, 234, 0.08) 0%, transparent 60%),
+                linear-gradient(180deg, #0a0a1a 0%, #141428 100%);
+        }
+
+        .end-title {
+            font-family: 'Noto Serif SC', serif;
+            font-size: 42px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+
+        .end-line {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            margin: 0 auto 20px;
+        }
+
+        .end-sub {
+            font-size: 18px;
+            color: rgba(255,255,255,0.45);
+            letter-spacing: 6px;
+        }
+
+        /* 季度标签色 */
+        .tag-q3 { background: rgba(255,183,77,0.12); color: #ffb74d; }
+        .tag-q4 { background: rgba(129,199,132,0.12); color: #81c784; }
+        .tag-q1 { background: rgba(240,98,146,0.12); color: #f06292; }
+        .tag-q2 { background: rgba(79,195,247,0.12); color: #4fc3f7; }
+        .tag-general { background: rgba(102,126,234,0.12); color: #667eea; }
+
+        /* 页码指示器 */
+        .page-indicator {
+            position: fixed;
+            bottom: 16px;
+            right: 20px;
+            font-size: 12px;
+            color: rgba(255,255,255,0.25);
+            letter-spacing: 2px;
+            z-index: 100;
+            background: rgba(10,10,26,0.8);
+            padding: 4px 10px;
+            border-radius: 100px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 滚动提示 */
+        .scroll-hint {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-hint span {
+            font-size: 11px;
+            color: rgba(255,255,255,0.3);
+            letter-spacing: 2px;
+        }
+
+        .scroll-hint::after {
+            content: '↓';
+            font-size: 16px;
+            color: rgba(255,255,255,0.3);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(8px); }
+        }
+
+        /* 水印 */
+        .watermark {
+            position: absolute;
+            bottom: 20px;
+            left: 28px;
+            font-size: 11px;
+            color: rgba(255,255,255,0.1);
+            letter-spacing: 2px;
+        }
+
+        /* 装饰 */
+        .deco-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.04);
+            pointer-events: none;
+        }
+        .deco-1 { width: 200px; height: 200px; top: -60px; right: -60px; }
+        .deco-2 { width: 150px; height: 150px; bottom: -40px; left: -40px; }
+
+        /* 隐藏滚动条但保持功能 */
+        body::-webkit-scrollbar { width: 0; }
+    </style>
+</head>
+<body>
+
+<!-- 页码指示器 -->
+<div class="page-indicator" id="pageIndicator">1 / 18</div>
+
+<!-- Page 1: 封面 -->
+<div class="page page-cover" data-page="1">
+    <div class="deco-circle deco-1"></div>
+    <div class="deco-circle deco-2"></div>
+    <div class="cover-badge">GUITANG RIVER</div>
+    <div class="cover-title">圭塘河</div>
+    <div class="cover-subtitle">月度传播计划</div>
+    <div class="cover-line"></div>
+    <div class="cover-year">2026.7 — 2027.7</div>
+    <div class="scroll-hint"><span>向下滑动</span></div>
+</div>
+
+<!-- Page 2: 年度内容主线 -->
+<div class="page" data-page="2">
+    <div class="page-header">
+        <div class="page-tag tag-general">年度规划</div>
+        <div class="page-title">年度内容主线 <span>四季节奏</span></div>
+        <div class="page-desc">以四季为轴，串联全年传播内容，打造圭塘河城市生活IP</div>
+    </div>
+    <div class="season-list">
+        <div class="season-item q3">
+            <div class="season-top">
+                <span class="season-quarter">Q3</span>
+                <span class="season-period">2026.7 — 2026.9</span>
+            </div>
+            <div class="season-name">城市苏醒季</div>
+            <div class="season-themes">夜经济点燃 · 夏日市集 · 浪漫场景</div>
+        </div>
+        <div class="season-item q4">
+            <div class="season-top">
+                <span class="season-quarter">Q4</span>
+                <span class="season-period">2026.10 — 2026.12</span>
+            </div>
+            <div class="season-name">暖冬停靠站</div>
+            <div class="season-themes">秋景观赏 · 暖冬活动 · 家庭聚会</div>
+        </div>
+        <div class="season-item q1">
+            <div class="season-top">
+                <span class="season-quarter">Q1</span>
+                <span class="season-period">2027.1 — 2027.3</span>
+            </div>
+            <div class="season-name">新春焕新节</div>
+            <div class="season-themes">新年焕新 · 招商亮点 · 品牌入驻</div>
+        </div>
+        <div class="season-item q2">
+            <div class="season-top">
+                <span class="season-quarter">Q2</span>
+                <span class="season-period">2027.4 — 2027.7</span>
+            </div>
+            <div class="season-name">城市生活日</div>
+            <div class="season-themes">城市嘉年华 · 文创市集 · 生活方式</div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 3: 年度关键指标 -->
+<div class="page" data-page="3">
+    <div class="page-header">
+        <div class="page-tag tag-general">目标体系</div>
+        <div class="page-title">年度关键指标 <span>KPI</span></div>
+        <div class="page-desc">量化传播效果，以数据驱动内容优化</div>
+    </div>
+    <div class="metrics-list">
+        <div class="metric-item">
+            <span class="metric-label">公众号累计阅读量</span>
+            <span class="metric-value">80 万+</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">视频号年播放量</span>
+            <span class="metric-value">150 万+</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">线下转化到访增长</span>
+            <span class="metric-value">+20%</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">单篇平均打开率</span>
+            <span class="metric-value">≥ 8%</span>
+        </div>
+        <div class="metric-item">
+            <span class="metric-label">互动率</span>
+            <span class="metric-value">≥ 5%</span>
+        </div>
+        <div class="metric-track">
+            追踪方式：二维码 / 关键词
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 4: 传播路径 -->
+<div class="page" data-page="4">
+    <div class="page-header">
+        <div class="page-tag tag-general">传播闭环</div>
+        <div class="page-title">传播路径 <span>闭环模型</span></div>
+        <div class="page-desc">从内容生产到线下反哺，构建完整传播生态</div>
+    </div>
+    <div class="path-vertical">
+        <div class="path-step">
+            <div class="path-num">1</div>
+            <div class="path-content">
+                <span class="path-tag">起点</span>
+                <h4>内容生产</h4>
+                <p>策划 · 创意 · 制作</p>
+            </div>
+        </div>
+        <div class="path-step">
+            <div class="path-num">2</div>
+            <div class="path-content">
+                <span class="path-tag">深度锚点</span>
+                <h4>公众号</h4>
+                <p>深度内容 · 品牌认知</p>
+            </div>
+        </div>
+        <div class="path-step">
+            <div class="path-num">3</div>
+            <div class="path-content">
+                <span class="path-tag">情绪触点</span>
+                <h4>视频号</h4>
+                <p>短视频 · 情绪共鸣</p>
+            </div>
+        </div>
+        <div class="path-step">
+            <div class="path-num">4</div>
+            <div class="path-content">
+                <span class="path-tag">裂变</span>
+                <h4>社群 / 朋友圈</h4>
+                <p>UGC · 社交传播</p>
+            </div>
+        </div>
+        <div class="path-step">
+            <div class="path-num">5</div>
+            <div class="path-content">
+                <span class="path-tag">反哺</span>
+                <h4>线下场景</h4>
+                <p>体验 · 转化 · 内容</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 5: 2026年7月 -->
+<div class="page" data-page="5">
+    <div class="page-header">
+        <div class="page-tag tag-q3">Q3 城市苏醒季</div>
+        <div class="page-title">2026年7月 <span>夏日狂欢季</span></div>
+        <div class="page-desc">夜经济点燃城市烟火</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">JULY 2026</div>
+            <div class="month-title">夏日狂欢季</div>
+            <div class="month-subtitle">夜经济点燃城市烟火</div>
+            <div class="month-bg">
+                <strong>背景：</strong>Q3开局，暑期启幕，夜经济 + 夏日市集。溪悦荟夜市深度体验，打造圭塘河夜游新地标。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>溪悦荟夜市深度报道<br>「圭塘河夜游指南」</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>夜市烟火气短视频<br>美食/潮玩/演艺</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「夏夜打卡」话题<br>打卡有奖活动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>夜市快闪<br>音乐现场</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 6: 2026年8月 -->
+<div class="page" data-page="6">
+    <div class="page-header">
+        <div class="page-tag tag-q3">Q3 城市苏醒季</div>
+        <div class="page-title">2026年8月 <span>七夕浪漫季</span></div>
+        <div class="page-desc">河畔邂逅心动时刻</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">AUGUST 2026</div>
+            <div class="month-title">七夕浪漫季</div>
+            <div class="month-subtitle">河畔邂逅心动时刻</div>
+            <div class="month-bg">
+                <strong>背景：</strong>暑期延续 + 七夕节点，浪漫消费场景。打造情侣专属打卡路线，营造浪漫消费氛围。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「圭塘河七夕约会指南」<br>晚餐/打卡/礼物</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>情侣漫步短视频<br>七夕活动快剪</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「圭塘河爱情故事」<br>UGC 征集</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>七夕市集/告白墙<br>河畔灯光秀</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 7: 2026年9月 -->
+<div class="page" data-page="7">
+    <div class="page-header">
+        <div class="page-tag tag-q3">Q3 城市苏醒季</div>
+        <div class="page-title">2026年9月 <span>秋日序曲</span></div>
+        <div class="page-desc">十里圭塘初秋漫游</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">SEPTEMBER 2026</div>
+            <div class="month-title">秋日序曲</div>
+            <div class="month-subtitle">十里圭塘初秋漫游</div>
+            <div class="month-bg">
+                <strong>背景：</strong>暑期收官，秋意起，预热秋景观赏。以自然风光为引，打造城市轻度假目的地。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>初秋漫步路线<br>最佳观景点</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>河岸初秋风光<br>渐变叶色、光影</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「圭塘河的秋天」<br>摄影征集</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>户外瑜伽<br>河畔写生</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 8: 2026年10月 -->
+<div class="page" data-page="8">
+    <div class="page-header">
+        <div class="page-tag tag-q4">Q4 暖冬停靠站</div>
+        <div class="page-title">2026年10月 <span>金秋盛典</span></div>
+        <div class="page-desc">国庆欢聚 · 十里圭塘</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">OCTOBER 2026</div>
+            <div class="month-title">金秋盛典</div>
+            <div class="month-subtitle">国庆欢聚 · 十里圭塘</div>
+            <div class="month-bg">
+                <strong>背景：</strong>国庆节点 + Q4「暖冬停靠站」开启，家庭聚会。以家庭为单位，打造亲子友好型文旅体验。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「圭塘河家庭日」<br>亲子路线 & 野餐</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>国庆活动集锦<br>家庭欢聚、秋景</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「国庆在圭塘」<br>打卡活动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>国庆市集/亲子游戏<br>秋日音乐会</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 9: 2026年11月 -->
+<div class="page" data-page="9">
+    <div class="page-header">
+        <div class="page-tag tag-q4">Q4 暖冬停靠站</div>
+        <div class="page-title">2026年11月 <span>暖冬初临</span></div>
+        <div class="page-desc">河畔温情时光</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">NOVEMBER 2026</div>
+            <div class="month-title">暖冬初临</div>
+            <div class="month-subtitle">河畔温情时光</div>
+            <div class="month-bg">
+                <strong>背景：</strong>秋冬交替，延续暖冬活动 & 家庭聚会。以温情为基调，打造冬日治愈系内容。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「暖冬生活志」<br>冬日初景、暖心小店</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>冬日晨雾、暖阳<br>悠闲时刻</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「冬日暖意」<br>故事征集</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>手作工坊<br>围炉煮茶</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 10: 2026年12月 -->
+<div class="page" data-page="10">
+    <div class="page-header">
+        <div class="page-tag tag-q4">Q4 暖冬停靠站</div>
+        <div class="page-title">2026年12月 <span>圣诞奇遇</span></div>
+        <div class="page-desc">河畔冬日童话</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">DECEMBER 2026</div>
+            <div class="month-title">圣诞奇遇</div>
+            <div class="month-subtitle">河畔冬日童话</div>
+            <div class="month-bg">
+                <strong>背景：</strong>圣诞节点 + 暖冬季收官。以童话氛围为基调，打造沉浸式节日体验。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「圣诞奇遇记」<br>装饰/限定/礼物市集</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>圣诞灯光秀<br>河畔圣诞集市</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>圣诞打卡<br>分享美照</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>圣诞市集/巡游<br>灯光装置</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 11: 2027年1月 -->
+<div class="page" data-page="11">
+    <div class="page-header">
+        <div class="page-tag tag-q1">Q1 新春焕新节</div>
+        <div class="page-title">2027年1月 <span>新春焕新</span></div>
+        <div class="page-desc">元旦启航 · 年味渐浓</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">JANUARY 2027</div>
+            <div class="month-title">新春焕新</div>
+            <div class="month-subtitle">元旦启航 · 年味渐浓</div>
+            <div class="month-bg">
+                <strong>背景：</strong>Q1开局，元旦+春节预热，新年焕新+品牌。以新年新气象为切入点，展现圭塘河全新面貌。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「2027遇见更好的自己」<br>+ 春节预告</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>元旦迎新活动<br>新年第一缕阳光</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「2027新年愿望」<br>话题互动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>迎新跑<br>许愿墙</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 12: 2027年2月 -->
+<div class="page" data-page="12">
+    <div class="page-header">
+        <div class="page-tag tag-q1">Q1 新春焕新节</div>
+        <div class="page-title">2027年2月 <span>新春贺岁</span></div>
+        <div class="page-desc">圭塘河畔过大年</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">FEBRUARY 2027</div>
+            <div class="month-title">新春贺岁</div>
+            <div class="month-subtitle">圭塘河畔过大年</div>
+            <div class="month-bg">
+                <strong>背景：</strong>春节节点，核心月，新年焕新+招商亮点。全年最重要的传播节点，集中展现品牌活力。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「河畔过大年」<br>游玩/年俗/新品牌</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>民俗表演<br>新春装饰、热闹年味</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>红包互动<br>年味照片征集</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>新春庙会/舞龙舞狮<br>年货市集</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 13: 2027年3月 -->
+<div class="page" data-page="13">
+    <div class="page-header">
+        <div class="page-tag tag-q1">Q1 新春焕新节</div>
+        <div class="page-title">2027年3月 <span>春暖花开</span></div>
+        <div class="page-desc">河岸复苏 · 万物生长</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">MARCH 2027</div>
+            <div class="month-title">春暖花开</div>
+            <div class="month-subtitle">河岸复苏 · 万物生长</div>
+            <div class="month-bg">
+                <strong>背景：</strong>冬去春来，新春季收官，为Q2蓄势。以自然复苏为意象，传递生机与希望。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「春日复苏图鉴」<br>草木萌发、春水</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>春日河岸风光<br>踏青人群</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「春日发现」<br>打卡活动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>植树活动<br>花艺工坊</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 14: 2027年4月 -->
+<div class="page" data-page="14">
+    <div class="page-header">
+        <div class="page-tag tag-q2">Q2 城市生活日</div>
+        <div class="page-title">2027年4月 <span>春日嘉年华</span></div>
+        <div class="page-desc">城市生活由此开启</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">APRIL 2027</div>
+            <div class="month-title">春日嘉年华</div>
+            <div class="month-subtitle">城市生活由此开启</div>
+            <div class="month-bg">
+                <strong>背景：</strong>Q2「城市生活日」开局，五一预热。以生活方式为核心，建立圭塘河城市生活IP认知。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「城市生活日」深度报道<br>+ 生活方式白皮书</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>嘉年华预告片<br>展现河岸活力</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「我在圭塘河的生活方式」<br>讨论互动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>嘉年华预热<br>文创市集预告</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 15: 2027年5月 -->
+<div class="page" data-page="15">
+    <div class="page-header">
+        <div class="page-tag tag-q2">Q2 城市生活日</div>
+        <div class="page-title">2027年5月 <span>五一狂欢</span></div>
+        <div class="page-desc">城市嘉年华 · 河畔生活节</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">MAY 2027</div>
+            <div class="month-title">五一狂欢</div>
+            <div class="month-subtitle">城市嘉年华 · 河畔生活节</div>
+            <div class="month-bg">
+                <strong>背景：</strong>五一节点 + 城市生活日核心月。全年最大线下活动月，集中爆发传播势能。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>「城市嘉年华全攻略」<br>市集/演出/美食/亲子</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>现场精彩集锦<br>突出热闹与生活方式</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>嘉年华打卡<br>UGC 裂变传播</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>大型嘉年华/文创市集<br>音乐演出</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 16: 2027年6月 -->
+<div class="page" data-page="16">
+    <div class="page-header">
+        <div class="page-tag tag-q2">Q2 城市生活日</div>
+        <div class="page-title">2027年6月 <span>夏日序章</span></div>
+        <div class="page-desc">城市生活日 · 周年庆典</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">JUNE 2027</div>
+            <div class="month-title">夏日序章</div>
+            <div class="month-subtitle">城市生活日 · 周年庆典</div>
+            <div class="month-bg">
+                <strong>背景：</strong>Q2收官，周年庆+端午，周年+市集+生活方式。以周年庆为契机，强化用户归属感。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>周年回顾<br>年度运营报告</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>周年庆现场<br>市集热闹、用户祝福</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>感恩回馈<br>老用户福利</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>周年主题市集/端午活动<br>用户答谢</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 17: 2027年7月 -->
+<div class="page" data-page="17">
+    <div class="page-header">
+        <div class="page-tag tag-q2">Q2 城市生活日</div>
+        <div class="page-title">2027年7月 <span>盛夏再启</span></div>
+        <div class="page-desc">城市生活日 · 活力续航</div>
+    </div>
+    <div class="month-detail">
+        <div class="month-info">
+            <div class="month-date">JULY 2027</div>
+            <div class="month-title">盛夏再启</div>
+            <div class="month-subtitle">城市生活日 · 活力续航</div>
+            <div class="month-bg">
+                <strong>背景：</strong>Q2收官与新年度过渡，暑期再启。承上启下，总结回顾与展望未来并重。
+            </div>
+        </div>
+        <div class="channels-grid">
+            <div class="channel-card">
+                <h5><span class="dot dot-wechat"></span>公众号</h5>
+                <p>2027上半年总结<br>+ 下半年展望</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-video"></span>视频号</h5>
+                <p>盛夏河岸活力场景<br>回顾与展望</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-social"></span>社群</h5>
+                <p>「夏日再出发」<br>话题互动</p>
+            </div>
+            <div class="channel-card">
+                <h5><span class="dot dot-offline"></span>线下</h5>
+                <p>暑期夜经济启动<br>夏日市集焕新</p>
+            </div>
+        </div>
+    </div>
+    <div class="watermark">圭塘河 · 四季常新</div>
+</div>
+
+<!-- Page 18: 结束页 -->
+<div class="page page-end" data-page="18">
+    <div class="end-title">谢谢！</div>
+    <div class="end-line"></div>
+    <div class="end-sub">圭塘河 · 四季常新</div>
+</div>
+
+<script>
+// 页码指示器更新
+const pages = document.querySelectorAll('.page');
+const indicator = document.getElementById('pageIndicator');
+const totalPages = pages.length;
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const pageNum = entry.target.getAttribute('data-page');
+            if (pageNum) {
+                indicator.textContent = `${pageNum} / ${totalPages}`;
+            }
+        }
+    });
+}, { threshold: 0.5 });
+
+pages.forEach(page => observer.observe(page));
+</script>
+
+</body>
+</html>
